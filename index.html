@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buon Natale</title>
+    <style>
+        body {
+            background-color: #0a2e36; /* Deep Christmas Green */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+        }
+
+        /* The Advent Slot */
+        .door-container {
+            perspective: 1000px;
+            width: 250px;
+            height: 250px;
+        }
+
+        .door {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .door.open {
+            transform: rotateY(-130deg);
+        }
+
+        /* Front of the slot */
+        .front, .back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .front {
+            background: linear-gradient(135deg, #b30000 0%, #7d0000 100%);
+            border: 4px solid #d4af37; /* Gold border */
+            color: #d4af37;
+            font-size: 80px;
+            font-weight: bold;
+        }
+
+        /* The Surprise behind the door */
+        .content {
+            position: absolute;
+            width: 250px;
+            text-align: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            padding: 20px;
+        }
+
+        .content.show {
+            opacity: 1;
+        }
+
+        .content p {
+            font-size: 1.2rem;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .content a {
+            color: #add8e6;
+            text-decoration: none;
+            font-weight: bold;
+            border: 1px solid #add8e6;
+            padding: 8px 15px;
+            border-radius: 5px;
+        }
+
+        /* Simple Snowflakes */
+        .snow {
+            position: fixed;
+            top: 0; color: white;
+            user-select: none;
+            z-index: -1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="door-container" id="container">
+        <div class="door" id="adventDoor" onclick="openDoor()">
+            <div class="front">25</div>
+        </div>
+        
+        <div class="content" id="message">
+            <p>Ti amo tanto per queste sette e altre mille ragioni… buon Natale bb 💙</p>
+            <a href="https://www.17track.net/en/brands/rhode" target="_blank">Traccia il tuo regalo ✈️</a>
+        </div>
+    </div>
+
+    <script>
+        function openDoor() {
+            document.getElementById('adventDoor').classList.add('open');
+            setTimeout(() => {
+                document.getElementById('message').classList.add('show');
+            }, 500);
+        }
+    </script>
+</body>
+</html>
