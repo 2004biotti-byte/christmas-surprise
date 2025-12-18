@@ -3,102 +3,153 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Buon Natale</title>
+    <title>Buon Natale ❤️</title>
     <style>
         body {
-            background-color: #0a2e36; /* Deep Christmas Green */
+            background: radial-gradient(circle at center, #1a472a 0%, #071a10 100%);
             display: flex;
             justify-content: center;
             align-items: center;
             height: 100vh;
             margin: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: 'Georgia', serif;
             overflow: hidden;
+            color: white;
         }
+
+        /* Magical Snow Animation */
+        .snow-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .snowflake {
+            position: absolute;
+            top: -10px;
+            color: white;
+            font-size: 1em;
+            user-select: none;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(105vh) rotate(360deg); }
+        }
+
+        /* Background Decorations */
+        .decor {
+            position: absolute;
+            font-size: 5rem;
+            filter: drop-shadow(0 0 10px rgba(255,255,255,0.3));
+            animation: float 4s ease-in-out infinite;
+            z-index: 1;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* Positioning the elements */
+        .tree1 { bottom: 10%; left: 5%; font-size: 8rem; }
+        .tree2 { bottom: 10%; right: 5%; font-size: 8rem; }
+        .snowman { bottom: 5%; left: 20%; font-size: 5rem; animation-delay: 1s; }
+        .sled { bottom: 5%; right: 20%; font-size: 5rem; animation-delay: 2s; }
 
         /* The Advent Slot */
         .door-container {
             perspective: 1000px;
-            width: 250px;
-            height: 250px;
+            width: 280px;
+            height: 280px;
+            z-index: 5;
+            position: relative;
         }
 
         .door {
             width: 100%;
             height: 100%;
-            position: relative;
+            position: absolute;
             transform-style: preserve-3d;
             transition: transform 1.5s cubic-bezier(0.4, 0, 0.2, 1);
             cursor: pointer;
+            z-index: 6;
+            transform-origin: left;
         }
 
         .door.open {
-            transform: rotateY(-130deg);
+            transform: rotateY(-140deg);
         }
 
-        /* Front of the slot */
-        .front, .back {
+        .front {
             position: absolute;
             width: 100%;
             height: 100%;
             backface-visibility: hidden;
+            background: linear-gradient(135deg, #d42426 0%, #8b0000 100%);
+            border: 5px solid #d4af37;
+            border-radius: 15px;
             display: flex;
             justify-content: center;
             align-items: center;
-            border-radius: 15px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-        }
-
-        .front {
-            background: linear-gradient(135deg, #b30000 0%, #7d0000 100%);
-            border: 4px solid #d4af37; /* Gold border */
             color: #d4af37;
-            font-size: 80px;
+            font-size: 100px;
             font-weight: bold;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
         }
 
-        /* The Surprise behind the door */
+        /* Surprise Content */
         .content {
             position: absolute;
-            width: 250px;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
             text-align: center;
-            color: white;
             opacity: 0;
-            transition: opacity 1s ease-in-out;
-            padding: 20px;
+            transition: opacity 1s ease-in;
+            padding: 10px;
+            box-sizing: border-box;
         }
 
-        .content.show {
-            opacity: 1;
-        }
+        .content.show { opacity: 1; }
 
         .content p {
-            font-size: 1.2rem;
-            line-height: 1.5;
+            font-size: 1.3rem;
             margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
         }
 
         .content a {
-            color: #add8e6;
+            color: #fff;
+            background: #004d99;
             text-decoration: none;
-            font-weight: bold;
-            border: 1px solid #add8e6;
-            padding: 8px 15px;
-            border-radius: 5px;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+            border: 2px solid #add8e6;
         }
 
-        /* Simple Snowflakes */
-        .snow {
-            position: fixed;
-            top: 0; color: white;
-            user-select: none;
-            z-index: -1;
-        }
+        .content a:hover { background: #0066cc; }
     </style>
 </head>
 <body>
 
-    <div class="door-container" id="container">
+    <div class="decor tree1">🎄</div>
+    <div class="decor tree2">🎄</div>
+    <div class="decor snowman">☃️</div>
+    <div class="decor sled">🛷</div>
+
+    <div class="snow-container" id="snow"></div>
+
+    <div class="door-container">
         <div class="door" id="adventDoor" onclick="openDoor()">
             <div class="front">25</div>
         </div>
@@ -110,12 +161,31 @@
     </div>
 
     <script>
+        // Create falling snow
+        function createSnow() {
+            const snowContainer = document.getElementById('snow');
+            const flakes = ['❄', '❅', '❆', '•'];
+            
+            for (let i = 0; i < 50; i++) {
+                let flake = document.createElement('div');
+                flake.className = 'snowflake';
+                flake.innerHTML = flakes[Math.floor(Math.random() * flakes.length)];
+                flake.style.left = Math.random() * 100 + 'vw';
+                flake.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                flake.style.opacity = Math.random();
+                flake.style.fontSize = (Math.random() * 10 + 10) + 'px';
+                snowContainer.appendChild(flake);
+            }
+        }
+
         function openDoor() {
             document.getElementById('adventDoor').classList.add('open');
             setTimeout(() => {
                 document.getElementById('message').classList.add('show');
-            }, 500);
+            }, 600);
         }
+
+        createSnow();
     </script>
 </body>
 </html>
